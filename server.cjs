@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const pages = ['index.html','styles.css','domain.js','app.js','assets/harbor.webp'];
+const pages = ['index.html','styles.css','domain.js','bank.js','desk.js','app.js','assets/harbor.webp'];
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp'};
 const server = http.createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;

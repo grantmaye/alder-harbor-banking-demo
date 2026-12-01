@@ -16,6 +16,14 @@ A seasonal business may have a strong quarter followed by several quiet months. 
 | Integration engineer | Did the consented inquiry reach the mock CRM exactly once as a logical record? | Correlate the receipt with a queue entry and audit events, restore a failed adapter, and replay safely. |
 | CRM owner | Can staff reconcile company, campaign edition, membership and suppression? | Inspect the object counts and member keys. Identify first accepted source and distinguish retry attempts from new business interest. |
 
+## The business decision and the handoff
+
+A business owner can start from a fictional statement closing balance, compare reserve or project funding scenarios, and test a missed contribution or a $3,000 repair. The planner exposes every monthly inflow, expense and ending balance. Saved comparisons retain distinct assumption sets. Starting an inquiry from a saved plan carries a snapshot into the permission review and the resulting case. Saving a scenario alone produces no lead or measurement event.
+
+Risk reviews the case for completeness. A customer can fulfill a product-specific request with a generated sample worksheet or project outline. Risk can verify the packet or request a replacement. Marketing can record an internal handoff only after packet verification and successful CRM delivery. A failed delivery therefore has a visible business consequence. Engineering can replay that reference and return the operator to the affected case. The action records a local handoff without sending a message or making a credit decision.
+
+The campaign manager can also model a budget allocation, attach it to a draft, and present the forecast for approval. The published edition preserves that model. A separate observed report shows which first-source inquiries progressed to CRM delivery, packet receipt and handoff. It includes only measured, permitted local inquiries. Fixed example cases and forecasts contribute no observed conversions.
+
 ## Campaign design
 
 **Working proposition.** Help a seasonal business recognize when a cash reserve could matter. A message about a quieter season and a message about growth are both selectable, so Marketing can demonstrate a revision without introducing arbitrary text or personal data. The disclosure stays fixed through preview and publication. There are no rates, financial promises, eligibility promises, live offers or sales follow-ups.
@@ -38,10 +46,12 @@ A seasonal business may have a strong quarter followed by several quiet months. 
 | CRM identity and membership | CRM owner | Engineering | One fixture business maps to one mock Lead. A campaign edition plus business maps to one member. Catalog interests have a separate campaign key. |
 | Withdrawal | Compliance/Risk | CRM owner, Engineering | After withdrawal, a queued job stays suppressed. Delivered members reflect suppression and events for the profile disappear from local analytics. |
 | Release readiness | Engineering | All four owners | Repeat automated checks, review mobile and keyboard behavior, reconcile measurements and verify the published entry point. |
+| Case readiness | Risk | Customer, Marketing, Engineering | A wrong packet is rejected. The correct packet moves the same case back to review. A failed CRM delivery blocks internal handoff until replay succeeds. |
+| Channel outcome quality | Marketing analytics | CRM owner | An opted-in case completed by Marketing increments the handoff count for its first accepted source. An unmeasured case and the three example cases do not. |
 
 ## Scope and delivery choice
 
-The interface, workflow and tests share one JavaScript domain implementation. Static hosting and a loopback server run the same code. Browser-tab storage makes it possible for each reviewer to try failure states and reset independently. The release contains one baseline, one editable campaign and a tiny fixture directory to make the entire workflow inspectable. A campaign can feature either product. Revision history is represented by the audit and the edition retained on inquiries. The editor holds only the live snapshot and current working revision.
+The interface, workflow and tests share one JavaScript domain implementation. Static hosting and a loopback server run the same code. Browser-tab storage makes it possible for each reviewer to try failure states and reset independently. The release contains one baseline, one editable campaign and a tiny fixture directory to make the entire workflow inspectable. A campaign can feature either product. Each publication archives the previous live edition. The current snapshot, attached channel model and inquiry edition keys support edition-level reporting.
 
 A production pilot would require named owners for identity, role separation, lawful basis and retention, customer communications, institution-specific copy approval, CRM object configuration and incident response. Validate those decisions before connecting any actual systems. This is an independent fictional portfolio prototype. No institution supplied this architecture, and it is not evidence of past Salesforce implementation.
 

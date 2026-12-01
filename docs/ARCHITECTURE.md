@@ -27,7 +27,24 @@ Product and copy choices are allowlisted. The working edition is separate from t
 | Delivery job | Inquiry reference, state, attempt count | Initial attempt during submission. Engineering manually replays. A successful replay on a delivered job is a no-op. |
 | Suppression | Fixture business key | Withdrawal applies to all of that business’s inquiries. Fresh submissions and measurement for it are blocked until demo reset. |
 | Audit entry | Monotonic sequence, ISO timestamp, simulated actor, fixed action, reference | Operational trace for review, permission, adapter and replay effects. Excludes names, full payloads, URLs and contact information. |
-| Sample ledger | Fixed opening balance and two illustrative entries | Read-only. Accessible without joining the lead-capture path. |
+| Sample ledger | Three contiguous monthly statements and eight synthetic entries | Read-only. Accessible without joining the lead-capture path. |
+
+## Planning and case lifecycle
+
+The planning and case domain is in `bank.js`. The browser runs it alongside the campaign and adapter domain. A versioned migration adds example records and a timeline to older tab data. EX references identify fixtures. AH references retain their original numbering independently of how many fixtures exist. Reset recreates three example cases, two delivered memberships and one retryable job. No example contributes measurement events.
+
+For each month, projected balance equals prior balance plus the selected contribution minus the modeled expense. The missed-contribution scenario skips month one. The repair deducts $3,000 in month two. The funding gap is the positive shortfall to target at the selected horizon. The monthly schedule and time to first target share the same calculation. Project financing estimates a funding gap without rates or underwriting. A saved plan’s identity includes product, size, opening balance, contribution, horizon and event. The accepted inquiry retains a copy and repeat submissions preserve that first snapshot.
+
+| Current stage | Actor and command | Result |
+| --- | --- | --- |
+| Received | Risk starts review | In review |
+| In review | Risk requests a packet or replacement | Awaiting sample packet; previous packet cleared |
+| Awaiting sample packet | Customer selects matching product fixture | In review; packet recorded |
+| In review | Risk verifies a matching packet | Ready for handoff |
+| Ready for handoff | Marketing confirms internal handoff with delivered CRM job | Handoff complete |
+| Any permitted case | Customer withdraws permission | Withdrawn; subsequent case actions blocked |
+
+The channel model uses the fixed newsletter and partner conversion ratios, assumed per-visit costs, and a selectable budget split. It rounds projected inquiries per channel. Only Marketing can attach the model to an editable draft. Publication retains the approved model and archives the previous edition. The actual inquiry-to-handoff report joins unique measurement submit events to their accepted cases and jobs. Without measurement, the case remains operationally visible but is excluded from this channel report.
 
 ## Events and attribution
 

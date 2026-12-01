@@ -1,6 +1,7 @@
 /* Shared browser and Node domain. All accepted customer values come from fixtures. */
 const Harbor = (() => {
-  const profiles = { loom: 'Tideloom Studio', kiln: 'Saltkiln Workshop', ferry: 'Fernwake Supply' };
+  const profiles = { loom: 'Tideloom Studio', kiln: 'Saltkiln Workshop', ferry: 'Fernwake Supply', quay:'Quayline Ceramics', dune:'Dunefield Goods', reed:'Reedmere Fabrication' };
+  const customerProfiles=Object.fromEntries(['loom','kiln','ferry'].map(key=>[key,profiles[key]]));
   const products = { savings: 'Business savings', financing: 'Small-business financing' };
   const messages = ['Build a reserve for the quieter season.', 'Give your next chapter room to grow.', 'Plan ahead for your next investment.'];
   const sources = ['newsletter', 'partner', 'direct'];
@@ -33,12 +34,16 @@ const Harbor = (() => {
       const gate=gates[action];
       check(Array.isArray(gate) && actor===gate[0] && d.status===gate[1], 'Role or review state blocks this action.');
       d.status=gate[2];
-      if (action==='publish') s.live={version:d.version,headline:d.headline,product:d.product};
+      if (action==='publish') {
+        s.publishedEditions??=[];s.publishedEditions.push({...s.live});
+        s.live={version:d.version,headline:d.headline,product:d.product};
+        if(d.media)s.live.media={...d.media};
+      }
     }
     audit(s,actor,action,'CAM-'+d.version);
   }
   function visit(s,{profile,source='direct',product,campaignVersion=0,measure=false}) {
-    profile=one(profile,Object.keys(profiles)); product=one(product,Object.keys(products));
+    profile=one(profile,Object.keys(customerProfiles)); product=one(product,Object.keys(products));
     source=typeof source==='string' && sources.includes(source.trim().toLowerCase()) ? source.trim().toLowerCase() : 'direct';
     if (campaignVersion!==0) check(campaignVersion===s.live.version && product===s.live.product,'This campaign changed. Reopen its live page.');
     const j={id:'J-'+(s.journeys.length+1),profile,product,source,campaignVersion,
@@ -69,7 +74,7 @@ const Harbor = (() => {
     check(['start','submit','repeat'].includes(j.stage),'Start the inquiry first.');
     const existing=s.inquiries.find(x=>x.profile===j.profile && x.product===j.product && x.campaignVersion===j.campaignVersion);
     if(existing){ if(j.stage==='start'){j.stage='repeat';audit(s,'Customer','duplicate matched',existing.id);} return existing.id; }
-    const ref='AH-'+String(s.inquiries.length+1).padStart(4,'0');
+    const ref='AH-'+String(s.inquiries.filter(item=>!item.example).length+1).padStart(4,'0');
     const inquiry={id:ref,profile:j.profile,product:j.product,source:j.source,campaignVersion:j.campaignVersion,consent:true,policy:'demo-1',at:new Date().toISOString()};
     s.inquiries.push(inquiry);j.stage='submit';record(s,j,'submit');
     const job={ref,state:'Queued',attempts:0};s.jobs.push(job);
@@ -96,6 +101,6 @@ const Harbor = (() => {
     const seed=source?baseline[source]:Object.values(baseline).reduce((a,b)=>a.map((n,i)=>n+b[i]),[0,0,0]);
     return ['visit','start','submit'].map((type,i)=>({seed:seed[i],added:s.events.filter(e=>e.type===type && (!source || e.source===source)).length}));
   }
-  return {profiles,products,messages,sources,baseline,disclosure,initial,campaign,visit,start,submit,withdraw,operate,counts};
+  return {profiles,customerProfiles,products,messages,sources,baseline,disclosure,initial,campaign,visit,start,submit,withdraw,operate,counts};
 })();
 if(typeof module!=='undefined')module.exports=Harbor;
