@@ -1,0 +1,38 @@
+# Evidence and limits
+
+## Observed in the automated review
+
+The domain suite ran with Node.js 24.22.3. The browser run used Python Playwright 1.62.0 and Chromium 158 on Linux. The acceptance test exercised the normal UI from a fresh local HTTP origin.
+
+| Question | Observation | Reproduce |
+| --- | --- | --- |
+| Is the workflow executable? | 11 domain/integration cases passed, including state transitions, strict permission checks, normalization, duplicate matching, withdrawal and adapter replay. | `npm test` |
+| Does a change reach the customer? | Risk preview was read-only. Risk approved, Marketing published edition 2, and Newsletter opened the selected live headline. The domain test also verifies live content remains fixed before publication. | Browser acceptance and revision case |
+| What moved in the funnel? | Seed 120 visits / 48 starts / 22 inquiries became 121 / 49 / 23 after one measured journey. A second equivalent journey from Partner reached 122 / 50 / 23. | Browser acceptance, Analytics view |
+| What happened during the outage? | First delivery failed. Restoring and replaying created one member for LEAD-loom / CAM-2. A second replay left attempts at two. Domain coverage also replayed during an ongoing outage. | Browser acceptance and replay case |
+| Can someone decline measurement? | With measurement off, a permitted financing inquiry reached the operational workflow while the funnel remained at baseline. With final inquiry permission unchecked, submission showed an error. | Browser acceptance and consent case |
+| What did withdrawal do? | The measured profile’s events were removed, restoring the seed. Domain tests verified suppression before first delivery and marking an already-delivered member suppressed. | Browser acceptance and withdrawal cases |
+| Are entry paths usable? | Desktop at 1360 × 900 and seven views at 375 × 812 without body overflow. Tab/Enter activated the skip link. ArrowDown, Tab, Space and Enter selected a profile, enabled measurement and advanced the mobile form. | `python tests/browser.py` |
+| Is the sample account separate? | Its closing balance remained $18,450 after inquiry activity. Reload retained an inquiry, and reset removed local deliveries and restored the seeded revision. | Browser acceptance and reset case |
+| Did the app call a third party? | Zero cross-origin requests and zero uncaught page errors during the local walkthrough. Art, scripts and styles are local project assets. | Browser request/error listeners and HTML content policy |
+
+## Seeded, hypothetical and unverified
+
+| Item | Classification | Interpretation |
+| --- | --- | --- |
+| 120 / 48 / 22 and channel breakdown | Fixed synthetic baseline | Arithmetic fixture. The seeded inquiry ratio is 22 / 120, or 18.3% rounded. It represents no observed visitors. |
+| Sample ledger | Fixed synthetic arithmetic | $16,000 opening balance + $3,200 reserve − $750 equipment repair = $18,450. |
+| Better conversion, shorter campaign cycles or fewer lost leads | Hypotheses | No real traffic, randomized experiment, cost savings, time savings or conversion lift was measured. |
+| Adapter delivery and role enforcement | Executed simulation | In-process records and domain gates. No Salesforce org, verified customer, authenticated staff identity or independent approval evidence. |
+| Accessibility, load and production resilience | Unverified | Screen-reader usability, other browser engines, production load, multi-user concurrency and actual provider responses remain outside the observed test. |
+
+## Screenshots
+
+Captured from the acceptance flow using only project fixtures.
+
+- [Desktop banking entry](screenshots/banking.jpg)
+- [Mobile banking entry](screenshots/mobile.jpg)
+- [Analytics after the measured inquiry](screenshots/analytics.jpg)
+- [Operations after successful replay](screenshots/operations.jpg)
+
+[Run the checks](../README.md#verify) · [Review the contracts](ARCHITECTURE.md)
