@@ -16,6 +16,10 @@ The domain suite ran with Node.js 24.22.3. The browser run used Python Playwrigh
 | Is the sample account separate? | Its closing balance remained $18,450 after inquiry activity. Reload retained an inquiry, and reset removed local deliveries and restored the seeded revision. | Browser acceptance and reset case |
 | Did the app call a third party? | Zero cross-origin requests and zero uncaught page errors during the local walkthrough. Art, scripts and styles are local project assets. | Browser request/error listeners and HTML content policy |
 
+## Published entry-point verification
+
+The [GitHub Pages demo](https://grantmaye.github.io/alder-harbor-banking-demo/) was opened in a separate cloud browser after Pages reported successful deployment of [the application commit](https://github.com/grantmaye/alder-harbor-banking-demo/commit/acfced1465edb6b627456674f9e4a7f1ed3d8f0f). The live UI published revision 2 after review, rejected an unchecked permission, issued AH-0001 with Retry needed, and showed 121 / 49 / 23. Restore plus two replay clicks left attempts at two and one visible member. Withdrawal returned the funnel to 120 / 48 / 22. Reset returned the site to its starting state. Mobile viewport and cross-origin-request assertions were run locally.
+
 ## Seeded, hypothetical and unverified
 
 | Item | Classification | Interpretation |

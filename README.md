@@ -2,6 +2,8 @@
 
 An independent, fictional small-business banking demo. A reviewer can publish a campaign, enter it as a sample business, give or withhold permission, and trace the same inquiry through attribution and a simulated Salesforce delivery.
 
+**[Open the live banking demo](https://grantmaye.github.io/alder-harbor-banking-demo/)** · [Product brief](docs/BRIEF.md) · [Interview walkthroughs](docs/WALKTHROUGH.md)
+
 ![Alder Harbor banking home](docs/screenshots/banking.jpg)
 
 ## Try it
