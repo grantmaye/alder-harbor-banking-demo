@@ -2,7 +2,7 @@
 
 An independent, fictional small-business banking demo. A reviewer can publish a campaign, enter it as a sample business, give or withhold permission, and trace the same inquiry through attribution and a simulated Salesforce delivery.
 
-**[Open the live banking demo](https://grantmaye.github.io/alder-harbor-banking-demo/)** · [Product brief](docs/BRIEF.md) · [Interview walkthroughs](docs/WALKTHROUGH.md)
+**[Open the live banking demo on Vercel](https://alder-harbor-banking-demo.vercel.app/)** · [Product brief](docs/BRIEF.md) · [Interview walkthroughs](docs/WALKTHROUGH.md)
 
 ![Alder Harbor banking home](docs/screenshots/banking.jpg)
 
@@ -18,6 +18,10 @@ From the project folder, run **`npm start`** with Node.js 18 or later, then open
 6. Open the receipt from the queue and withdraw permission. The profile is suppressed and its local measurement events disappear.
 
 Use one tab for the walkthrough. Reload preserves its data. A new independent browsing session begins with the seed. The footer’s **Reset demo** restores the initial state after confirmation. A published revision is shared among the roles in that tab only. The public static site never stores visitor submissions on a server.
+
+## Deployment
+
+Vercel serves one static application for both the customer and team experiences. The build runs `npm test` before copying five runtime assets into `dist/`. Both views share the tab’s store on this origin. A separate [GitHub Pages mirror](https://grantmaye.github.io/alder-harbor-banking-demo/) runs the same workflow with its own tab state.
 
 ## Review materials
 

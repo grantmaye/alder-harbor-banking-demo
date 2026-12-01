@@ -18,6 +18,8 @@ The domain suite ran with Node.js 24.22.3. The browser run used Python Playwrigh
 
 ## Published entry-point verification
 
+The primary [Vercel production app](https://alder-harbor-banking-demo.vercel.app/) reported READY for the same GitHub [runtime and deployment configuration](https://github.com/grantmaye/alder-harbor-banking-demo/commit/ac1840cba16a7b2900b3e39d12b00852c3019f58). The hosted browser check approved and published edition 2, rejected submission without permission, and placed AH-0001 in Retry needed during the simulated outage. Restore and two replay clicks produced a delivered member with two attempts. Withdrawal returned all funnel stages to baseline. A different fictitious business submitted a financing inquiry with measurement off; AH-0002 was delivered and the funnel remained 120 / 48 / 22. The reviewer session was reset after testing.
+
 The [GitHub Pages demo](https://grantmaye.github.io/alder-harbor-banking-demo/) was opened in a separate cloud browser after Pages reported successful deployment of [the application commit](https://github.com/grantmaye/alder-harbor-banking-demo/commit/acfced1465edb6b627456674f9e4a7f1ed3d8f0f). The live UI published revision 2 after review, rejected an unchecked permission, issued AH-0001 with Retry needed, and showed 121 / 49 / 23. Restore plus two replay clicks left attempts at two and one visible member. Withdrawal returned the funnel to 120 / 48 / 22. Reset returned the site to its starting state. Mobile viewport and cross-origin-request assertions were run locally.
 
 ## Seeded, hypothetical and unverified
